@@ -261,9 +261,6 @@ public class PlayerMovement : MonoBehaviour
     {
         hasDoubleJump = true;
 
-        PlayerPrefs.SetInt("HasDoubleJump", 1);
-        PlayerPrefs.Save();
-
         if (isGrounded)
         {
             jumpsRemaining = GetMaxJumps();
@@ -273,8 +270,16 @@ public class PlayerMovement : MonoBehaviour
     public void UnlockWallJump()
     {
         hasWallJump = true;
+    }
 
-        PlayerPrefs.SetInt("HasWallJump", 1);
+    public void SaveUpgrades()
+    {
+        if (hasDoubleJump)
+            PlayerPrefs.SetInt("HasDoubleJump", 1);
+
+        if (hasWallJump)
+            PlayerPrefs.SetInt("HasWallJump", 1);
+
         PlayerPrefs.Save();
     }
 

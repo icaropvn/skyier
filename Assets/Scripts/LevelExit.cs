@@ -57,9 +57,11 @@ public class LevelExit : MonoBehaviour
         if (triggered)
             return;
 
-        SFXManager.Instance.Play(
-            SFXManager.Instance.doorSound
-        );
+        if(!IsLocked(player)) {
+            SFXManager.Instance.Play(
+                SFXManager.Instance.doorSound
+            );
+        }
 
         PlayerMovement collidedPlayer = collision.GetComponentInParent<PlayerMovement>();
 
@@ -70,7 +72,10 @@ public class LevelExit : MonoBehaviour
             return;
 
         triggered = true;
+
+        collidedPlayer.SaveUpgrades();
         UnlockNextLevel();
+        
         collidedPlayer.gameObject.SetActive(false);
         StartCoroutine(ReturnToLevelSelect());
     }

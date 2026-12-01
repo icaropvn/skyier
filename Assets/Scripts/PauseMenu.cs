@@ -29,12 +29,11 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
-        Cursor.visible = true;
-
         isPaused = true;
         pauseMenuUI.SetActive(true);
 
         Time.timeScale = 0f;
+        MusicManager.Instance.SetMusicPaused(true);
 
         if (EventSystem.current.currentSelectedGameObject != firstButton.gameObject)
         {
@@ -50,24 +49,32 @@ public class PauseMenu : MonoBehaviour
 
         Cursor.visible = false;
         pauseMenuUI.SetActive(false);
+
         Time.timeScale = 1f;
+        MusicManager.Instance.SetMusicPaused(false);
     }
 
     public void RestartLevel()
     {
         Time.timeScale = 1f;
+        MusicManager.Instance.SetMusicPaused(false);
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void LevelSelect()
     {
         Time.timeScale = 1f;
+        MusicManager.Instance.SetMusicPaused(false);
+
         SceneManager.LoadScene("LevelSelectMenu");
     }
 
     public void MainMenu()
     {
         Time.timeScale = 1f;
+        MusicManager.Instance.SetMusicPaused(false);
+
         SceneManager.LoadScene("StartMenu");
     }
 }

@@ -13,9 +13,13 @@ public class MusicManager : MonoBehaviour
     public AudioClip level3Music;
 
     private const float MUSIC_VOLUME = 0.1f;
+    private AudioLowPassFilter lowPassFilter;
 
     private void Awake()
     {
+        lowPassFilter = GetComponent<AudioLowPassFilter>();
+        lowPassFilter.enabled = false;
+
         if (Instance == null)
         {
             Instance = this;
@@ -107,5 +111,10 @@ public class MusicManager : MonoBehaviour
     {
         audioSource.volume = MUSIC_VOLUME * volume;
         PlayerPrefs.SetFloat("MusicVolume", volume);
+    }
+
+    public void SetMusicPaused(bool paused)
+    {
+        lowPassFilter.enabled = paused;
     }
 }
