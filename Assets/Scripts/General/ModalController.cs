@@ -16,8 +16,9 @@ public class ModalController : MonoBehaviour
     [SerializeField] private UnityEvent onConfirm;
 
     private GameObject previousSelection;
+    protected bool IsOpen => modalRoot.activeSelf;
 
-    public void Open()
+    public virtual void Open()
     {
         if (modalRoot.activeSelf)
             return;
@@ -58,7 +59,7 @@ public class ModalController : MonoBehaviour
         previousSelection = null;
     }
 
-    public void Confirm()
+    public virtual void Confirm()
     {
         Close();
         onConfirm?.Invoke();

@@ -1,22 +1,50 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class TheRunMainMenuController : MonoBehaviour
 {
-    public TextMeshProUGUI playerNicknameLabel;
-    public TextMeshProUGUI playerRunPointsLabel;
+    private const string PlayerNicknameKey = "PlayerNickname";
+
+    [Header("Labels")]
+    [SerializeField] public TextMeshProUGUI playerNicknameLabel;
+    [SerializeField] public TextMeshProUGUI playerRunPointsLabel;
+
+    [Header("Modals")]
+    [SerializeField] private InputModalController playerNicknameModalController;
+    [SerializeField] private InputModalController createRunModalController;
     [SerializeField] private MessageModalController aboutModalController;
+
+    [SerializeField] private InputModalController enterRunModalController;
+
+    [Header("Events")]
+    [SerializeField] private UnityEvent<string> onJoinRunRequested;
 
     void Start()
     {
-        SetPlayerLabels();
+        VerifyAndOpenPlayerNicknameModal();
         VerifyAndOpenAboutModal();
     }
 
-    public void SetPlayerLabels()
+    public void VerifyAndOpenPlayerNicknameModal()
     {
-        // setar nickname e pontos
+        string nickname = PlayerPrefs.GetString(PlayerNicknameKey, "").Trim();
+
+        if (string.IsNullOrEmpty(nickname))
+        {
+            playerNicknameModalController.Open();
+            return;
+        }
+
+        playerNicknameLabel.text = nickname;
+    }
+
+    public void OnPlayerNicknameConfirmed(string nickname)
+    {
+        PlayerPrefs.SetString(PlayerNicknameKey, nickname);
+        PlayerPrefs.Save();
+        playerNicknameLabel.text = nickname;
     }
 
     public void VerifyAndOpenAboutModal()
@@ -31,12 +59,17 @@ public class TheRunMainMenuController : MonoBehaviour
 
     public void OnCreateRunClick()
     {
-        // abrir modal para criar corrida
+        createRunModalController.Open();
     }
 
     public void OnEnterRunClick()
     {
-        // abrir modal para inserir codigo
+        enterRunModalController.Open();
+    }
+
+    public void OnJoinRunCodeConfirmed(string code)
+    {
+        onJoinRunRequested?.Invoke(code);
     }
 
     public void OnAboutClick()

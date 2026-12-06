@@ -8,6 +8,7 @@ public static class PreGameController
         CheckVersionAndReset();
         SetPreGameConditions();
 
+        // PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
     }
 

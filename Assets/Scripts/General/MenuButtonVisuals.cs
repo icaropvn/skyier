@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using TMPro;
 
 public class MenuButtonVisuals : MonoBehaviour,
@@ -11,10 +12,13 @@ public class MenuButtonVisuals : MonoBehaviour,
     [Header("Colors")]
     public Color normalColor = Color.white;
     public Color selectedColor = Color.black;
+    [SerializeField] private Color disabledColor = new Color32(85, 85, 85, 255);
 
     [Header("Scale")]
     public float selectedScale = 1.05f;
 
+    private Button button;
+    private bool wasInteractable;
     private Vector3 originalScale;
     private bool mouseOver;
     private bool isSelected;
@@ -22,13 +26,33 @@ public class MenuButtonVisuals : MonoBehaviour,
     private void Awake()
     {
         originalScale = transform.localScale;
+        button = GetComponent<Button>();
+    }
+
+    private void OnEnable()
+    {
+        UpdateVisuals();
+    }
+
+    private void LateUpdate()
+    {
+        if (IsInteractable() != wasInteractable)
+            UpdateVisuals();
+    }
+
+    private bool IsInteractable()
+    {
+        return button == null || button.IsInteractable();
     }
 
     private void UpdateVisuals()
     {
         bool highlighted = isSelected || (mouseOver && Cursor.visible);
 
-        buttonText.color = highlighted ? selectedColor : normalColor;
+        wasInteractable = IsInteractable();
+        buttonText.color = !wasInteractable
+            ? disabledColor
+            : (highlighted ? selectedColor : normalColor);
 
         transform.localScale = highlighted
             ? originalScale * selectedScale

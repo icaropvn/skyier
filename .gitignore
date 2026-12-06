@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Arquivos pontuais para este projeto
 .vscode/
+
+/Assets/Photon/
+/Assets/Photon.meta
