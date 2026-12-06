@@ -6,15 +6,27 @@ public class TheRunMainMenuController : MonoBehaviour
 {
     public TextMeshProUGUI playerNicknameLabel;
     public TextMeshProUGUI playerRunPointsLabel;
+    [SerializeField] private MessageModalController aboutModalController;
 
     void Start()
     {
         SetPlayerLabels();
+        VerifyAndOpenAboutModal();
     }
 
     public void SetPlayerLabels()
     {
         // setar nickname e pontos
+    }
+
+    public void VerifyAndOpenAboutModal()
+    {
+        var isFirstTime = PlayerPrefs.GetInt("IsFirstTimeOpeningTheRunMenu", 1);
+
+        if (isFirstTime == 1)
+        {
+            aboutModalController.Open();
+        }
     }
 
     public void OnCreateRunClick()
@@ -29,7 +41,7 @@ public class TheRunMainMenuController : MonoBehaviour
 
     public void OnAboutClick()
     {
-        // abrir modal sobre
+        aboutModalController.Open();
     }
 
     public void OnBackClick()

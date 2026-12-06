@@ -5,13 +5,13 @@ using UnityEngine.EventSystems;
 public class MessageModalController : MonoBehaviour
 {
     [Header("Modal")]
-    [SerializeField] private GameObject modalRoot;
-    [SerializeField] private Selectable defaultSelection;
+    [SerializeField] protected GameObject modalRoot;
+    [SerializeField] protected Selectable defaultSelection;
 
     [Header("Background")]
-    [SerializeField] private CanvasGroup backgroundCanvasGroup;
+    [SerializeField] protected CanvasGroup backgroundCanvasGroup;
 
-    private GameObject previousSelection;
+    protected GameObject previousSelection;
 
     public void Open()
     {
@@ -29,7 +29,7 @@ public class MessageModalController : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(defaultSelection.gameObject);
     }
 
-    public void Close()
+    public virtual void Close()
     {
         if (!modalRoot.activeSelf)
             return;
