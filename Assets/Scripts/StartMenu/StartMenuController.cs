@@ -16,6 +16,11 @@ public class StartMenuController : MonoBehaviour
         SceneManager.LoadScene("LevelSelectMenu");
     }
 
+    public void OnTheRunClick()
+    {
+        SceneManager.LoadScene("TheRunMainMenu");
+    }
+
     public void OnSettingsClick()
     {
         SceneManager.LoadScene("SettingsMenu");
