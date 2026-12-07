@@ -1665,6 +1665,10 @@ MonoBehaviour:
   level1Music: {fileID: 8300000, guid: e718088f3465bc94da9bed1344e65cc9, type: 3}
   level2Music: {fileID: 8300000, guid: 46dd53f58ca5450479dd711335c17d72, type: 3}
   level3Music: {fileID: 8300000, guid: 04d04a251a0e9614a96a23ec44f2bc7b, type: 3}
+  raceLobbyMusic: {fileID: 8300000, guid: 18ea85f1eaed3184689b759ee824018d, type: 3}
+  raceMusic:
+  - {fileID: 8300000, guid: 5bffa05edbd8c364e9cbdfa85216260f, type: 3}
+  - {fileID: 8300000, guid: b9540f1bd83011a40b93f82b71b414a0, type: 3}
 --- !u!82 &1942837364
 AudioSource:
   m_ObjectHideFlags: 0

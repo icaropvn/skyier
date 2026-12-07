@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
     bool isWallSliding;
 
     [Header("Abilities")]
+    [SerializeField] private bool useCampaignUpgrades = true;
     public bool hasDoubleJump = false;
     public bool hasWallJump = false;
 
@@ -54,8 +55,8 @@ public class PlayerMovement : MonoBehaviour
     {
         respawnPosition = transform.position;
 
-        hasDoubleJump = PlayerPrefs.GetInt("HasDoubleJump", 0) == 1;
-        hasWallJump = PlayerPrefs.GetInt("HasWallJump", 0) == 1;
+        hasDoubleJump = useCampaignUpgrades && PlayerPrefs.GetInt("HasDoubleJump", 0) == 1;
+        hasWallJump = useCampaignUpgrades && PlayerPrefs.GetInt("HasWallJump", 0) == 1;
 
         jumpsRemaining = GetMaxJumps();
     }
@@ -124,7 +125,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // wall jump
-        if (context.performed && wallJumpTimer > 0f)
+        if (context.performed && useCampaignUpgrades && hasWallJump && wallJumpTimer > 0f)
         {
             isWallJumping = true;
             rb.linearVelocity = new Vector2(wallJumpDirection * wallJumpPower.x, wallJumpPower.y);
@@ -155,7 +156,8 @@ public class PlayerMovement : MonoBehaviour
             SFXManager.Instance.deathSound
         );
 
-        deathCounter.AddDeath();
+        if (deathCounter != null)
+            deathCounter.AddDeath();
 
         transform.position = respawnPosition;
         rb.linearVelocity = Vector2.zero;
@@ -193,7 +195,7 @@ public class PlayerMovement : MonoBehaviour
 
     private int GetMaxJumps()
     {
-        return hasDoubleJump ? 2 : 1;
+        return useCampaignUpgrades && hasDoubleJump ? 2 : 1;
     }
 
     private bool WallCheck()
@@ -203,7 +205,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ProcessWallSlide()
     {
-        if (!hasWallJump)
+        if (!useCampaignUpgrades || !hasWallJump)
         {
             isWallSliding = false;
             return;
@@ -259,6 +261,9 @@ public class PlayerMovement : MonoBehaviour
 
     public void UnlockDoubleJump()
     {
+        if (!useCampaignUpgrades)
+            return;
+
         hasDoubleJump = true;
 
         if (isGrounded)
@@ -269,11 +274,17 @@ public class PlayerMovement : MonoBehaviour
 
     public void UnlockWallJump()
     {
+        if (!useCampaignUpgrades)
+            return;
+
         hasWallJump = true;
     }
 
     public void SaveUpgrades()
     {
+        if (!useCampaignUpgrades)
+            return;
+
         if (hasDoubleJump)
             PlayerPrefs.SetInt("HasDoubleJump", 1);
 

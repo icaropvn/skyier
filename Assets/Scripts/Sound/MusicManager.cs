@@ -5,12 +5,15 @@ public class MusicManager : MonoBehaviour
 {
     public static MusicManager Instance { get; private set; }
     private AudioSource audioSource;
+    private int musicSceneHandle = int.MinValue;
 
     [Header("Music")]
     public AudioClip menuMusic;
     public AudioClip level1Music;
     public AudioClip level2Music;
     public AudioClip level3Music;
+    [SerializeField] private AudioClip raceLobbyMusic;
+    [SerializeField] private AudioClip[] raceMusic;
 
     private const float MUSIC_VOLUME = 0.1f;
     private AudioLowPassFilter lowPassFilter;
@@ -43,25 +46,38 @@ public class MusicManager : MonoBehaviour
 
         audioSource.loop = true;
 
-        ChangeMusicForScene(SceneManager.GetActiveScene().name);
+        ChangeMusicForScene(SceneManager.GetActiveScene());
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        ChangeMusicForScene(scene.name);
+        ChangeMusicForScene(scene);
     }
 
-    private void ChangeMusicForScene(string sceneName)
+    private void ChangeMusicForScene(Scene scene)
     {
+        if (scene.handle == musicSceneHandle)
+            return;
+
+        musicSceneHandle = scene.handle;
         AudioClip newMusic = null;
 
-        switch (sceneName)
+        switch (scene.name)
         {
             case "StartMenu":
             case "LevelSelectMenu":
+            case "TheRunMainMenu":
+            case "TheRunResults":
                 newMusic = menuMusic;
                 break;
 
+            case TheRunSession.LobbyScene:
+                newMusic = raceLobbyMusic;
+                break;
+            case TheRunSession.RaceScene:
+                if (raceMusic != null && raceMusic.Length != 0)
+                    newMusic = raceMusic[Random.Range(0, raceMusic.Length)];
+                break;
             case "Level01":
                 newMusic = level1Music;
                 break;

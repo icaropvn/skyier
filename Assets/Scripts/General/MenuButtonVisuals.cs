@@ -62,7 +62,9 @@ public class MenuButtonVisuals : MonoBehaviour,
     public void OnSelect(BaseEventData eventData)
     {
         isSelected = true;
-        SFXManager.Instance.Play(SFXManager.Instance.menuNavigationSound);
+        var sfx = SFXManager.Instance;
+        if (sfx != null)
+            sfx.Play(sfx.menuNavigationSound);
         UpdateVisuals();
     }
 
@@ -98,6 +100,8 @@ public class MenuButtonVisuals : MonoBehaviour,
 
     public void PlayClickSound()
     {
-        SFXManager.Instance.Play(SFXManager.Instance.menuConfirmSound);
+        var sfx = SFXManager.Instance;
+        if (sfx != null)
+            sfx.Play(sfx.menuConfirmSound);
     }
 }

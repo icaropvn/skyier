@@ -26,5 +26,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level03.unity
     guid: a9e5a4984a32e5a49b3701f118b2e0b0
+  - enabled: 1
+    path: Assets/Scenes/TheRunLobbyMenu.unity
+    guid: 8931deebab6040fabbed9bca4dd13979
+  - enabled: 1
+    path: Assets/Scenes/TheRunLevel01.unity
+    guid: 081bb421939746549fbfed303f886497
+  - enabled: 1
+    path: Assets/Scenes/TheRunResults.unity
+    guid: c1de09cc4f794f17a4166016f17915df
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
