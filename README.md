@@ -1,16 +1,13 @@
 ![Skyier Banner](Readme%20Assets/skyier-readme-banner.png)
 
-**SKYIER** is my very first video game. It was originally created as part of a course in my Software Engineering degree, but I continued putting time and effort into improving it even after the assignment was completed.
+**SKYIER** is a open-source game project made as part of our Software Engineering degree.
 
 Inspired by *Gato Roboto* and *Celeste*, **SKYIER** is a 2D pixel-art platformer where your goal is to climb your way to the top of each level. Along the way, you'll face dangerous gaps and deadly spikes, while discovering upgrades that will help you overcome the challenges ahead.
-
-This project was my first hands-on experience with game development and the Unity Engine. I learned a lot throughout the process and finally got a better understanding of what it actually takes to develop a game. Despite its simplicity, I'm really happy with what I've created, and I hope to build on this experience to make even cooler things in the future!
 
 ![SKYIER Latest Release](Readme%20Assets/skyier-readme-latest-release-banner.png)
 
 # Credits ❤️
 
-- Game mechanics by [Game Code Library](https://www.youtube.com/@GameCodeLibrary)
 - Pixel arts by [Kenney](https://kenney.nl/assets/1-bit-platformer-pack)
 - Music by [Tallbeard Studios](https://tallbeard.itch.io/three-red-hearts-prepare-to-dev)
 - Sounds by [IvoryRed](https://ivoryred.itch.io/8-bit-sfx)
@@ -19,8 +16,8 @@ This project was my first hands-on experience with game development and the Unit
 
 Download the latest version of **SKYIER**:
 
-- Windows: [**SKYIER v0.2.1 for Windows**](https://github.com/icaropvn/skyier/releases/tag/v0.2.1)
-- MacOS: [**SKYIER v0.2.1 for MacOS**](https://github.com/icaropvn/skyier/releases/tag/v0.2.1)
+- Windows: [**SKYIER v0.3.0 for Windows**](https://github.com/icaropvn/skyier/releases/tag/v0.3.0)
+- MacOS: [**SKYIER v0.2.2 for MacOS**](https://github.com/icaropvn/skyier/releases/tag/v0.2.2)
 - Linux: *not available*
 
 **How to play:**
@@ -28,6 +25,8 @@ Download the latest version of **SKYIER**:
 1. Download the `.zip` file;
 2. Extract the files;
 3. Run `Skyier.exe` to start playing.
+
+You also can access the **Skyier** page on [itch.io](https://icaropvn.itch.io/skyier) and download the latest version there!
 
 # Screenshots 📸
 
@@ -41,4 +40,4 @@ Download the latest version of **SKYIER**:
 
 ---
 
-**Built with 🤍 by Ícaro**
+**Built with 🤍**
